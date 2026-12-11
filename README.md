@@ -2,11 +2,18 @@
 
 Un proyecto de ejemplo que **descarga datos públicos del Perú y los convierte en gráficos y tablas fáciles de leer**.
 
+Además, es una **demo de dos librerías hechas por la comunidad peruana de Python**:
+
+- **[`consulta-amigable`](https://pypi.org/project/consulta-amigable/)**: descarga datos del portal de transparencia del MEF.
+- **[`inei-microdatos`](https://github.com/MichaelSuarez0/inei-microdatos)**: descarga encuestas del INEI.
+
+El objetivo es mostrar, con ejemplos reales y sencillos, cómo estas herramientas ahorran trabajo al conseguir datos públicos que normalmente habría que bajar a mano.
+
 Se trabajan dos temas:
 
-1. **Presupuesto de los gobiernos regionales** (fuente: Ministerio de Economía y Finanzas – MEF).
+1. **Presupuesto de los gobiernos regionales** (fuente: Ministerio de Economía y Finanzas – MEF), usando `consulta-amigable`.
    Responde la pregunta: *¿cuánto dinero que tenían disponible las regiones terminó sin gastarse?*
-2. **Encuesta de hogares del INEI (ENAPRES 2023)**.
+2. **Encuesta de hogares del INEI (ENAPRES 2023)**, usando `inei-microdatos`.
    Responde dos preguntas: *¿cuántas viviendas tienen luz eléctrica de la red pública?* y *¿cuántas personas dicen que su barrio es patrullado por la policía o el serenazgo?*
 
 > Este repositorio es una demostración pensada para una charla (PyDay Lima). No necesitas ser experto en programación para entenderlo: aquí se explica todo paso a paso.
@@ -71,7 +78,7 @@ Hay dos partes independientes. Puedes ejecutar solo la que te interese.
 uv run extract-mef
 ```
 
-Esto consulta el portal público del MEF y descarga la información de las 25 regiones para los años 2020–2026. Puede tardar varios minutos porque va año por año. El resultado se guarda en `data/gobiernos_regionales.csv`.
+Esto usa la librería **`consulta-amigable`** para consultar el portal público del MEF y descargar la información de las 25 regiones para los años 2020–2026. Puede tardar varios minutos porque va año por año. El resultado se guarda en `data/gobiernos_regionales.csv`.
 
 **Paso 2 — Ver el análisis**
 
@@ -87,7 +94,7 @@ El análisis calcula, para cada año y cada región, **cuánto presupuesto qued�
 uv run extract-inei
 ```
 
-Descarga dos módulos de la encuesta ENAPRES 2023 (vivienda y seguridad ciudadana) dentro de `data/`.
+Esto usa la librería **`inei-microdatos`** para descargar dos módulos de la encuesta ENAPRES 2023 (vivienda y seguridad ciudadana) dentro de `data/`.
 
 **Paso 2 — Ver el análisis**
 
@@ -166,6 +173,7 @@ python-lima-demo/
 
 ## Créditos y uso de los datos
 
+- Este proyecto es una **demo de las librerías [`consulta-amigable`](https://pypi.org/project/consulta-amigable/) e [`inei-microdatos`](https://github.com/MichaelSuarez0/inei-microdatos)**, creadas por la comunidad peruana de Python. Si te sirven, apóyalas dándoles una estrella o contribuyendo.
 - Los datos de presupuesto pertenecen al **MEF**, desde su portal público [Consulta Amigable](https://apps5.mef.gob.pe/transparencia_2025/Navegar_7/).
 - Los datos de encuestas pertenecen al **INEI**, desde su portal de microdatos.
 - Los datos son públicos; revisa las condiciones de cada institución antes de reutilizarlos.
