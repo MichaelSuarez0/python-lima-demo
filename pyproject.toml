@@ -1,0 +1,27 @@
+[project]
+name = "python-lima-demo"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Michael Suárez", email = "a20180264@pucp.edu.pe" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "consulta-amigable[pandas]>=0.4.4",
+    "inei-microdatos",
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "openpyxl>=3.1.5",
+]
+
+[project.scripts]
+extract-inei = "python_lima_demo.inei.extraction:descargar_encuestas_inei"
+extract-mef = "python_lima_demo.mef.extraction:descargar_gobiernos_regionales"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+inei-microdatos = { git = "https://github.com/MichaelSuarez0/inei-microdatos" }
