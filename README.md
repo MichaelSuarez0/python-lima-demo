@@ -34,10 +34,6 @@ Solo necesitas:
 - **[uv](https://docs.astral.sh/uv/getting-started/installation/)**, una herramienta que instala todo lo necesario con un solo comando (recomendado).
 - **Conexión a internet** la primera vez, para descargar los datos.
 
-> Si no sabes qué es `uv`: es como un "instalador automático" de las librerías del proyecto. Evita tener que instalar cosas una por una.
-
----
-
 ## Instalación (una sola vez)
 
 ```bash
